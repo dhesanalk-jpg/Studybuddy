@@ -1,0 +1,7 @@
+{
+  "name": "study-buddy",
+  "version": "1.0.0",
+  "description": "Practice app: random study tips",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

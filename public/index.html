@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Buddy</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f1ea; color: #222;
+         display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
+  main { background: #fff; padding: 2rem; border-radius: 16px; max-width: 420px; width: 90%;
+         box-shadow: 0 4px 20px rgba(0,0,0,.08); text-align: center; }
+  h1 { margin-top: 0; }
+  #tip { font-size: 1.25rem; min-height: 3.5rem; margin: 1.5rem 0; }
+  button { font-size: 1.1rem; padding: .8rem 1.6rem; border: 0; border-radius: 999px;
+           background: #2f6f4f; color: #fff; cursor: pointer; }
+  button:hover { background: #245a3f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Study Buddy</h1>
+  <p>Tap the button for a quick study tip.</p>
+  <p id="tip">…</p>
+  <button id="next">Give me a tip</button>
+</main>
+<script>
+  async function loadTip() {
+    const res = await fetch("/api/tip");
+    const data = await res.json();
+    document.getElementById("tip").textContent = data.tip;
+  }
+  document.getElementById("next").addEventListener("click", loadTip);
+  loadTip();
+</script>
+</body>
+</html>
