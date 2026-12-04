@@ -1,10 +1,12 @@
-# Start from a small official Node.js image
+# Small official Node.js image
 FROM node:20-slim
-# Work inside /app in the container
 WORKDIR /app
-# Copy our files in
-COPY . .
-# Cloud Run sends traffic to port 8080 by default
+# Copy the app in (no npm install needed: the app has no extra packages)
+COPY package.json server.js ./
+COPY public ./public
+# Run as the safer non-root "node" user
+USER node
+# Cloud Run sends traffic to the port in $PORT (8080 by default)
 ENV PORT=8080
-# Start the server
+EXPOSE 8080
 CMD ["node", "server.js"]

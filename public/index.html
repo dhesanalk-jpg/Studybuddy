@@ -3,34 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study Buddy</title>
-<style>
-  body { font-family: system-ui, sans-serif; background: #f4f1ea; color: #222;
-         display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
-  main { background: #fff; padding: 2rem; border-radius: 16px; max-width: 420px; width: 90%;
-         box-shadow: 0 4px 20px rgba(0,0,0,.08); text-align: center; }
-  h1 { margin-top: 0; }
-  #tip { font-size: 1.25rem; min-height: 3.5rem; margin: 1.5rem 0; }
-  button { font-size: 1.1rem; padding: .8rem 1.6rem; border: 0; border-radius: 999px;
-           background: #2f6f4f; color: #fff; cursor: pointer; }
-  button:hover { background: #245a3f; }
-</style>
+<title>Study Buddy: AI study plans and quizzes</title>
+<meta name="description" content="Type any topic and get a day-by-day study plan plus a quick quiz.">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-  <h1>Study Buddy</h1>
-  <p>Tap the button for a quick study tip.</p>
-  <p id="tip">…</p>
-  <button id="next">Give me a tip</button>
+<header class="top">
+  <div class="wrap">
+    <span class="logo">📚 Study Buddy</span>
+    <span class="tag">Plan it. Learn it. Test it.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="form-title">
+    <h1 id="form-title">What do you want to learn?</h1>
+    <p class="muted">Type a topic and Study Buddy makes you a day-by-day plan and a 5-question quiz.</p>
+    <form id="form" novalidate>
+      <label for="topic">Topic</label>
+      <input id="topic" name="topic" type="text" maxlength="80" placeholder="e.g. Photosynthesis, Python loops, World War 2" autocomplete="off" required>
+      <div class="row">
+        <div>
+          <label for="level">Level</label>
+          <select id="level" name="level">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div>
+          <label for="days">Days</label>
+          <select id="days" name="days">
+            <option>1</option><option>2</option><option selected>3</option>
+            <option>4</option><option>5</option><option>6</option><option>7</option>
+          </select>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="go" type="submit">Make my plan</button>
+    </form>
+  </section>
+
+  <section id="loading" class="card center" hidden aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Building your plan…</p>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <h2>Your study plan</h2>
+      <p id="summary" class="muted"></p>
+      <ol id="plan" class="plan"></ol>
+    </div>
+    <div class="card">
+      <h2>Quick quiz</h2>
+      <p class="muted">Tap an answer to check it.</p>
+      <div id="quiz"></div>
+      <p id="score" class="score" aria-live="polite"></p>
+    </div>
+  </section>
 </main>
-<script>
-  async function loadTip() {
-    const res = await fetch("/api/tip");
-    const data = await res.json();
-    document.getElementById("tip").textContent = data.tip;
-  }
-  document.getElementById("next").addEventListener("click", loadTip);
-  loadTip();
-</script>
+
+<footer class="wrap foot">Made for practice · Runs on Google Cloud Run</footer>
+<script src="/app.js"></script>
 </body>
 </html>
